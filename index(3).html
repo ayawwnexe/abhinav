@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171713">
+<title>A little archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --ink: #29271f;
+  --muted: #777365;
+  --paper: #eee9dc;
+  --paper-light: #f7f3e9;
+  --dark: #171713;
+  --olive: #77785d;
+  --line: rgba(51,47,37,.18);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--dark);
+  color: var(--paper);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  z-index: 20;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+#pages { min-height: 100svh; }
+.page {
+  display: none;
+  min-height: 100svh;
+  width: 100%;
+  padding: 42px 22px 112px;
+  position: relative;
+  overflow: hidden;
+}
+.page.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: appear .65s ease both;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.inner { width: min(100%, 520px); margin: auto; position: relative; }
+.eyebrow {
+  font: 500 10px 'DM Sans', sans-serif;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #aaa58f;
+}
+.cover { text-align: center; }
+.cover-mark {
+  width: 66px; height: 66px; margin: 0 auto 34px;
+  border: 1px solid rgba(238,233,220,.3);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #d5cdb8; font: 30px 'Caveat', cursive;
+  transform: rotate(-9deg);
+}
+.cover h1 {
+  font: 500 clamp(40px, 11vw, 62px)/1.05 'Playfair Display', serif;
+  letter-spacing: -.045em;
+  margin: 18px 0 14px;
+}
+.cover .sub {
+  color: #aaa696;
+  font: 19px 'Caveat', cursive;
+  margin: 0 0 42px;
+}
+.enter {
+  border: 1px solid rgba(238,233,220,.38);
+  background: transparent;
+  color: #eee9dc;
+  padding: 15px 22px;
+  min-width: 210px;
+  font: 500 10px 'DM Sans', sans-serif;
+  letter-spacing: .2em;
+  cursor: pointer;
+  transition: background .25s, color .25s, transform .25s;
+}
+.enter:active { transform: scale(.97); }
+.enter:hover { background: var(--paper); color: var(--dark); }
+.cover-foot {
+  position: absolute; bottom: 32px; left: 0; right: 0;
+  text-align: center; color: #716f60;
+  font: 13px 'Caveat', cursive;
+}
+
+/* Letter */
+.letter-page { background: #d8d1bf; color: var(--ink); }
+.letter-wrap { width: min(100%, 510px); }
+.letter-top {
+  display: flex; justify-content: space-between; align-items: center;
+  color: #777261; margin: 0 2px 12px;
+}
+.letter-top span { font: 10px 'DM Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.letter-sheet {
+  position: relative;
+  background:
+    linear-gradient(90deg, transparent 0 39px, rgba(161,104,89,.23) 40px, transparent 41px),
+    repeating-linear-gradient(to bottom, transparent 0 35px, rgba(91,103,105,.16) 36px, transparent 37px),
+    var(--paper-light);
+  padding: 48px 27px 36px 57px;
+  min-height: 440px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.2);
+  transform: rotate(-.6deg);
+}
+.letter-sheet::before, .letter-sheet::after {
+  content: ""; position: absolute; width: 92px; height: 22px;
+  background: rgba(176,157,112,.36); top: -9px; left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+}
+.letter-sheet::after {
+  width: 54px; height: 1px; top: 19px; background: rgba(99,91,69,.18);
+}
+.letter-title {
+  font: 500 28px 'Caveat', cursive;
+  margin: 0 0 21px; color: #4b493e;
+}
+.letter-copy {
+  white-space: pre-line;
+  font: 21px/1.72 'Caveat', cursive;
+  color: #39372f;
+}
+.letter-sign {
+  text-align: right; font: 23px 'Caveat', cursive;
+  color: #77715f; margin-top: 22px;
+}
+.letter-actions { text-align: center; margin-top: 32px; }
+.text-link {
+  background: none; border: 0; color: #eee9dc; cursor: pointer;
+  font: 16px 'Caveat', cursive; padding: 9px 4px;
+}
+.text-link span { font-family: 'DM Sans', sans-serif; font-size: 12px; margin-left: 7px; }
+
+/* Archive and photographs */
+.archive-page { background: #d8d1bf; color: var(--ink); }
+.archive-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 23px; }
+.archive-head .eyebrow { color: #777261; }
+.archive-head .count { font: 13px 'Caveat', cursive; color: #777261; }
+.archive-title {
+  font: 500 clamp(36px, 9vw, 52px)/1.05 'Playfair Display', serif;
+  letter-spacing: -.04em; margin: 0 0 9px;
+}
+.archive-note { font: 20px 'Caveat', cursive; color: #777261; margin-bottom: 27px; }
+.photo-stage {
+  position: relative;
+  padding: 17px 17px 48px;
+  background: #f4efe3;
+  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+  transform: rotate(-1deg);
+}
+.photo-stage::before {
+  content: ""; position: absolute; top: -10px; left: 50%;
+  width: 83px; height: 22px; transform: translateX(-50%) rotate(3deg);
+  background: rgba(172,151,104,.43); z-index: 2;
+}
+.photo-stage img {
+  display: block; width: 100%; height: min(55svh, 490px);
+  object-fit: contain; background: #e4dece;
+}
+.photo-caption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  text-align: center; font: 24px 'Caveat', cursive; color: #4e4a3e;
+}
+.photo-index {
+  display: flex; justify-content: space-between; margin: 17px 2px 0;
+  color: #777261; font: 11px 'DM Sans', sans-serif; letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.faint-note {
+  text-align: center; color: rgba(53,50,42,.22);
+  font: 19px 'Caveat', cursive; margin-top: 24px;
+}
+
+/* Closing pages */
+.closing-page { text-align: center; }
+.closing-card {
+  border: 1px solid rgba(238,233,220,.2);
+  padding: 38px 25px; position: relative;
+}
+.closing-card::before {
+  content: "✳"; position: absolute; top: -16px; left: 50%;
+  transform: translateX(-50%); background: var(--dark);
+  padding: 0 12px; color: #a39c83; font-size: 20px;
+}
+.closing-card h2 {
+  font: 500 34px/1.2 'Playfair Display', serif; margin: 0 0 25px;
+}
+.closing-copy {
+  white-space: pre-line; text-align: left;
+  font: 21px/1.75 'Caveat', cursive; color: #d8d2c2;
+}
+.closing-whisper {
+  color: rgba(238,233,220,.12);
+  font: 18px 'Caveat', cursive; margin-top: 30px;
+}
+.final-image {
+  display: block; width: 100%; max-height: 58svh;
+  object-fit: contain; margin: 22px auto 14px;
+  border: 9px solid #eee9dc; box-shadow: 0 16px 42px rgba(0,0,0,.3);
+  transform: rotate(1deg);
+}
+.final-caption { font: 23px 'Caveat', cursive; color: #c9c1ae; }
+
+.bottom-bar {
+  position: fixed; z-index: 10; bottom: 0; left: 0; right: 0;
+  padding: 13px 17px calc(13px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(transparent, rgba(15,15,12,.96) 32%);
+}
+.nav-btn, .music-btn {
+  border: 1px solid rgba(238,233,220,.25); background: rgba(31,31,26,.88);
+  color: #e8e1d1; padding: 10px 15px; cursor: pointer;
+  font: 11px 'DM Sans', sans-serif; letter-spacing: .08em;
+}
+.nav-btn:disabled { opacity: .22; }
+.progress { display: flex; gap: 5px; align-items: center; }
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #555449; }
+.dot.on { background: #d5cbb3; width: 15px; border-radius: 5px; }
+.music-btn { position: fixed; z-index: 12; top: 15px; right: 15px; padding: 8px 11px; }
+.hidden { display: none !important; }
+
+@media (min-width: 700px) {
+  .page { padding-top: 58px; }
+  .letter-sheet { padding-top: 55px; }
+}
+@media (max-width: 380px) {
+  .letter-sheet { padding-left: 48px; padding-right: 18px; }
+  .letter-copy, .closing-copy { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+
+<audio id="music" src="song.m4a" loop preload="auto"></audio>
+<button class="music-btn hidden" id="musicBtn" type="button" onclick="toggleMusic()">♫ MUSIC OFF</button>
+
+<main id="pages">
+
+  <!-- 1: Entrance -->
+  <section class="page active cover" data-name="cover">
+    <div class="inner">
+      <div class="cover-mark">a.</div>
+      <div class="eyebrow">A small collection of things</div>
+      <h1>Some things<br><i>are worth keeping.</i></h1>
+      <p class="sub">put together, rather imperfectly, by me.</p>
+      <button class="enter" onclick="enterArchive()">ENTER THE ARCHIVES&nbsp; ↗</button>
+    </div>
+    <div class="cover-foot">made with a little too much effort.</div>
+  </section>
+
+  <!-- 2: Letter -->
+  <section class="page letter-page" data-name="letter">
+    <div class="letter-wrap">
+      <div class="letter-top">
+        <span>A note, first</span>
+        <span>07 / 12 / 26</span>
+      </div>
+      <article class="letter-sheet">
+        <h2 class="letter-title">Hey, you asshole.</h2>
+        <p class="letter-copy">It's 5:39 PM as of which I am writing this,you asshole, as you can see I've gotten better at this coding stuff.
+
+Sanskar told me about the surgery today, you know I care for you, this isn't any new trick to get you to talk to me, this just a thank you note.</p>
+        <div class="letter-sign">— from me, obviously.</div>
+      </article>
+      <div class="letter-actions">
+        <button class="text-link" onclick="goTo(2)">A few memories ♡ <span>Open the memories →</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: Archive introduction -->
+  <section class="page archive-page" data-name="archive">
+    <div class="inner">
+      <div class="archive-head">
+        <span class="eyebrow">The memory archive</span>
+        <span class="count">a few familiar faces / 04</span>
+      </div>
+      <h1 class="archive-title">Exhibits<br><i>of you.</i></h1>
+      <p class="archive-note">A highly unofficial collection. Don't let it get to your head.</p>
+      <div class="photo-stage">
+        <img src="photo1.jpg" alt="A memory">
+        <div class="photo-caption">Charismatic Asshole</div>
+      </div>
+      <div class="photo-index"><span>01 — 04</span><span>the archives</span></div>
+      <div class="faint-note">Salle mujhse bat krle</div>
+    </div>
+  </section>
+
+  <!-- 4: Photo 2 -->
+  <section class="page archive-page" data-name="photo-two">
+    <div class="inner">
+      <div class="archive-head"><span class="eyebrow">Exhibit no. 02</span><span class="count">the memory archive</span></div>
+      <div class="photo-stage">
+        <img src="photo2.jpg" alt="A memory">
+        <div class="photo-caption">Nonchalant Asshole</div>
+      </div>
+      <div class="photo-index"><span>02 — 04</span><span>no comments.</span></div>
+    </div>
+  </section>
+
+  <!-- 5: Photo 3 -->
+  <section class="page archive-page" data-name="photo-three">
+    <div class="inner">
+      <div class="archive-head"><span class="eyebrow">Exhibit no. 03</span><span class="count">the memory archive</span></div>
+      <div class="photo-stage">
+        <img src="photo3.jpg" alt="A memory">
+        <div class="photo-caption">Regular Asshole</div>
+      </div>
+      <div class="photo-index"><span>03 — 04</span><span>unremarkable, apparently.</span></div>
+    </div>
+  </section>
+
+  <!-- 6: Photo 4 -->
+  <section class="page archive-page" data-name="photo-four">
+    <div class="inner">
+      <div class="archive-head"><span class="eyebrow">Exhibit no. 04</span><span class="count">the memory archive</span></div>
+      <div class="photo-stage">
+        <img src="photo4.jpg" alt="A memory">
+        <div class="photo-caption">Hot Asshole</div>
+      </div>
+      <div class="photo-index"><span>04 — 04</span><span>unfortunately true.</span></div>
+    </div>
+  </section>
+
+  <!-- 7: The second note -->
+  <section class="page closing-page" data-name="note">
+    <div class="inner">
+      <div class="eyebrow" style="margin-bottom:24px">One last thing</div>
+      <div class="closing-card">
+        <h2>Some things<br><i>never change.</i></h2>
+        <p class="closing-copy">You are and will always be a brother to me (EVEN THO U TOLD SANSKAR THAT UR NOT MY FRIEND ANYMORE).
+
+I want everything for ya to go right, I know how depressed of mindset you have, everything will be alright brother.
+
+I'm sorry for what I did.</p>
+      </div>
+      <div class="closing-whisper">Salle mujhse bat krle</div>
+    </div>
+  </section>
+
+  <!-- 8: Last joke -->
+  <section class="page closing-page" data-name="last">
+    <div class="inner">
+      <div class="eyebrow">End of the very serious archive</div>
+      <h2 style="font:500 34px 'Playfair Display',serif;margin:18px 0 5px">Smth funny I found</h2>
+      <img class="final-image" src="final.jpg" alt="Something funny I found">
+      <p class="final-caption">Anyway. That's all.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-bar hidden" id="bottomBar" aria-label="Page navigation">
+  <button class="nav-btn" id="backBtn" onclick="move(-1)">← BACK</button>
+  <div class="progress" id="progress"></div>
+  <button class="nav-btn" id="nextBtn" onclick="move(1)">NEXT →</button>
+</nav>
+
+<script>
+const pages = [...document.querySelectorAll('.page')];
+const bar = document.getElementById('bottomBar');
+const musicButton = document.getElementById('musicBtn');
+const music = document.getElementById('music');
+let current = 0;
+let entered = false;
+
+function enterArchive() {
+  entered = true;
+  musicButton.classList.remove('hidden');
+  music.play().then(() => {
+    musicButton.textContent = '♫ MUSIC ON';
+  }).catch(() => {
+    musicButton.textContent = '♫ PLAY MUSIC';
+  });
+  goTo(1);
+}
+
+function render() {
+  pages.forEach((page, i) => page.classList.toggle('active', i === current));
+  const inCover = current === 0;
+  bar.classList.toggle('hidden', inCover);
+  document.getElementById('backBtn').disabled = current === 1;
+  document.getElementById('nextBtn').textContent = current === pages.length - 1 ? 'THE END' : 'NEXT →';
+  document.getElementById('nextBtn').disabled = current === pages.length - 1;
+
+  const progress = document.getElementById('progress');
+  progress.innerHTML = pages.slice(1).map((_, i) =>
+    `<span class="dot ${i + 1 === current ? 'on' : ''}"></span>`
+  ).join('');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goTo(index) {
+  current = Math.max(0, Math.min(pages.length - 1, index));
+  render();
+}
+function move(step) { goTo(current + step); }
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => musicButton.textContent = '♫ MUSIC ON')
+      .catch(() => musicButton.textContent = '♫ UNAVAILABLE');
+  } else {
+    music.pause();
+    musicButton.textContent = '♫ MUSIC OFF';
+  }
+}
+</script>
+</body>
+</html>
